@@ -4,7 +4,9 @@ async function connectDatabase(){
 
     try{  
  
-        await    myMongo.connect(process.env.MONGO_URI) ;
+        await    myMongo.connect(process.env.MONGO_URI, {
+    autoCreate: true
+}) ;
         console.log("db connected ");
     }catch(e){
         console.log("eeror while connecting gb" ,e)
