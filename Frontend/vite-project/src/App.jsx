@@ -15,6 +15,11 @@ import Profile from "./pages/user/Profile";
 import ServiceBookingPage from "./pages/user/ServiceBookingPage";
 import UserLogin from "./pages/LoginAndResgister/UserLogin"
 import UserRegister from "./pages/LoginAndResgister/UserRegister"
+import { HiH1 } from "react-icons/hi2";
+import BusinessLayout from "./Layouts/BusinessLayout";
+import Bookings from "./pages/Admin/Bookings";
+import AdminLogin from "./pages/Admin/AdminLogin";
+import AdminRegister from "./pages/Admin/AdminRegister";
 function App() {
   return (
     <>
@@ -26,6 +31,9 @@ function App() {
           <Route path="/about" element={<About />} />
            <Route path="/user-login" element={<UserLogin/>} />
            <Route path="/user-register" element={<UserRegister/>} />
+           <Route path="/admin-login" element={<AdminLogin/>} />
+           <Route path="/admin-register" element={<AdminRegister/>} />
+           
         </Route>
 
         {/* routes for useres dash board  */}
@@ -39,6 +47,13 @@ function App() {
           <Route path="profile" element={<Profile />} />
           <Route path="services/:businessId" element={<ServiceBookingPage />} />
         </Route>
+        {/* Rotes for Business Dashboard */}
+        <Route path="admin" element={<BusinessLayout/>}>
+         <Route path="bookings" element={<Bookings/>} />
+
+        </Route>
+        
+
       </Routes>
     </>
   );
